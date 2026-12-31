@@ -1,15 +1,27 @@
 {
   "name": "mini-wealth-manager",
+  "version": "3.2.0",
   "private": true,
-  "version": "1.0.0",
+  "description": "A portfolio tool for people whose cash is not the risk-free asset.",
+  "license": "MIT",
+  "author": "Samir Kassir",
+  "homepage": "https://samirkassir.me/wealth",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samirwkassir-netizen/mini-wealth-manager.git"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "build:single": "tsc -b && vite build --config vite.config.single.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -27,8 +39,5 @@
     "typescript": "~6.0.2",
     "vite": "^8.2.2",
     "vitest": "^4.1.11"
-  },
-  "description": "A portfolio tool for people whose cash is not the risk-free asset.",
-  "license": "MIT",
-  "author": "Samir Kassir"
+  }
 }
