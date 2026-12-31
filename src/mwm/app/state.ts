@@ -20,6 +20,24 @@ export function freedomOf(a: Pick<Account, 'access' | 'transferable'>): Freedom 
   return a.transferable ? 'free' : 'local'
 }
 
+export const LABEL: Record<Freedom, string> = { free: 'Free', local: 'Local', slow: 'Slow', stuck: 'Stuck' }
+export const HINT: Record<Freedom, string> = {
+  free: 'use it anywhere',
+  local: 'only works here',
+  slow: 'a bit each month',
+  stuck: 'can’t get it out',
+}
+
+/** What is in each kind of jar, in US dollars. */
+export function splitByFreedom(state: AppState) {
+  const out: Record<Freedom, number> = { free: 0, local: 0, slow: 0, stuck: 0 }
+  for (const a of state.accounts) {
+    if (!(a.amount > 0)) continue
+    out[freedomOf(a)] += toUsd(a.amount, a.currency)
+  }
+  return out
+}
+
 export function withFreedom(a: Account, f: Freedom): Account {
   const map: Record<Freedom, { access: Access; transferable: boolean }> = {
     free: { access: 'today', transferable: true },
@@ -151,6 +169,9 @@ export function encodeState(s: AppState, ui: Ui): string {
   return b64(JSON.stringify(packed))
 }
 
+/** A number from a link: 0 when it is not a real one, and never so big that the sums break (1e999 is Infinity). */
+const money = (n: unknown) => (Number.isFinite(Number(n)) ? Math.min(Math.max(0, Number(n)), 1e15) : 0)
+
 export function decodeState(hash: string): { state: AppState; ui: Ui } | null {
   try {
     const raw = hash.replace(/^#/, '')
@@ -178,14 +199,14 @@ export function decodeState(hash: string): { state: AppState; ui: Ui } | null {
     if (p.l && !RISK_LEVELS.includes(p.l)) delete p.l
     const accounts = p.a.map(([type, currency, amount, fr, cap], i) =>
       withFreedom(
-        newPot({ id: `h${i}`, type, currency, amount: Math.max(0, Number(amount) || 0), monthlyCap: cap ? Math.max(0, Number(cap) || 0) : null }),
+        newPot({ id: `h${i}`, type, currency, amount: money(amount), monthlyCap: cap ? money(cap) : null }),
         fr,
       ),
     )
     const [income, incomeCurrency, incomeStability, spend, spendCurrency] = p.f
     const state: AppState = syncInvestPct({
       accounts: accounts.length ? accounts : [newPot({ id: 'h0' })],
-      flows: { ...flows(Number(income) || 0, Number(spend) || 0, incomeStability), incomeCurrency, spendCurrency },
+      flows: { ...flows(money(income), money(spend), incomeStability), incomeCurrency, spendCurrency },
       profile: { ...profile(p.p[0], p.p[1]), usPerson: p.p[2] === 1, brokerAccess: p.p[3] ?? 'could' },
       picks: {},
     })

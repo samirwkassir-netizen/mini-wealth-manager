@@ -11,7 +11,7 @@ import { useId } from 'react'
  */
 export type JarKind = 'free' | 'local' | 'slow' | 'stuck'
 
-export const JAR_COLOR: Record<JarKind, string> = {
+const JAR_COLOR: Record<JarKind, string> = {
   free: '#7A1F2A',
   local: '#A9545E',
   slow: '#D29AA1',

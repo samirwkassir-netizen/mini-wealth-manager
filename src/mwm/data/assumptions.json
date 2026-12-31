@@ -1,7 +1,7 @@
 {
   "meta": {
     "primarySource": "J.P. Morgan Asset Management, 2026 Long-Term Capital Market Assumptions, 30th Annual Edition. USD assumption matrix.",
-    "primarySourceUrl": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/insights/ltcma-2026-us-matrix_usd.pdf",
+    "primarySourceUrl": "https://am.jpmorgan.com/us/en/asset-management/institutional/about-us/media/press-releases/jp-morgan-releases-2026-long-term-capital-market-assumptions/",
     "dataAsOf": "2025-09-30",
     "published": "2025-10",
     "horizon": "10 to 15 years",
@@ -9,17 +9,17 @@
     "returnBasis": "nominal, compound (geometric), net of fees where the source states it",
     "inflationAssumption": 2.5,
     "riskFreeForSharpe": 3.1,
-    "note": "Not one number below was produced by this project. Every return, volatility and correlation is read from the J.P. Morgan matrix cited above. J.P. Morgan revises these every year and has revised them by more than a percentage point in a single year. They are a considered view, not a fact. J.P. Morgan published its 2027 edition on 19 October 2026, but its full matrix of volatilities and correlations is not public yet, so this tool keeps the complete 2026 edition rather than mixing the two.",
+    "note": "Not one number below was produced by this project. Every return, volatility and correlation is read from the J.P. Morgan matrix cited above. J.P. Morgan revises these every year and has revised them by more than a percentage point in a single year. They are a considered view, not a fact. J.P. Morgan published its 2027 edition on 19 October 2026. We could not open its full table of volatilities and correlations without a login, so this tool keeps the 2026 edition rather than mixing the two. The 2027 edition is higher for global shares (7.5 percent) and lower for emerging markets (7.1 percent). The 2026 matrix is no longer at its old address, so the link above now goes to the press release, which gives only some of the numbers.",
     "crossChecks": [
       {
-        "name": "Vanguard Capital Markets Model, 10-year annualised, simulation date 30 September 2026",
+        "name": "Vanguard Capital Markets Model, 10-year annualised, simulation date 31 October 2026",
         "url": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/vemo/vemo-return-forecasts.html",
-        "examples": "US equities 4.8 to 6.8 percent, developed markets outside the US 5.3 to 7.3 percent, emerging markets 3.7 to 5.7 percent, US aggregate bonds 5.1 to 6.1 percent."
+        "examples": "US equities 5 to 7 percent, US aggregate bonds 4.8 to 5.8 percent."
       },
       {
-        "name": "BlackRock Investment Institute capital market assumptions, data as of 30 June 2026",
+        "name": "BlackRock Investment Institute capital market assumptions, data as of 30 September 2026",
         "url": "https://www.blackrock.com/blk-inst-c-assets/images/tools/blackrock-investment-institute/cma/blackrock-capital-market-assumptions.xlsx",
-        "examples": "US large cap 8.97 percent, emerging large cap 8.80 percent, global aggregate bonds hedged 4.51 percent."
+        "examples": "Over ten years: US large cap 9.77 percent, emerging large cap 10.17 percent, global aggregate bonds hedged 5.38 percent."
       },
       {
         "name": "UBS Global Investment Returns Yearbook 2026 (Dimson, Marsh, Staunton), 1900 to 2025",
@@ -27,7 +27,7 @@
         "examples": "US equities 6.6 percent real per year and 9.8 percent nominal over 126 years. US bonds 1.6 percent real. US bills 0.5 percent real. Gold 1.3 percent real since 1900."
       }
     ],
-    "disagreement": "On emerging markets equity, J.P. Morgan said 7.8 percent (2026 edition; 7.1 in its 2027 edition), BlackRock says 8.8 percent, and Vanguard says 3.7 to 5.7 percent. That spread is about five percentage points a year on the same asset class over the same horizon. Anyone who tells you the expected return of an asset class to one decimal place is telling you about their model, not about the future."
+    "disagreement": "On emerging markets equity, J.P. Morgan said 7.8 percent (2026 edition; 7.1 in its 2027 edition), BlackRock says about 10.2 percent, and Vanguard said 3.7 to 5.7 percent in September 2026. The widest gap is more than six percentage points a year on the same asset class over the same horizon. Anyone who tells you the expected return of an asset class to one decimal place is telling you about their model, not about the future."
   },
   "assetClasses": [
     {
@@ -197,7 +197,7 @@
   ],
   "historical": {
     "title": "What these actually returned, historically",
-    "note": "The forecasts above are what large houses think the next ten to fifteen years will look like. The numbers below are what actually happened over the longest periods anyone has measured. They are much higher. Both are real, and the gap between them is the most honest thing on this page: nobody knows which one the next thirty years will resemble.",
+    "note": "The forecasts above are what large houses think the next ten to fifteen years will look like. The numbers below are what actually happened over very long periods, mostly as reported by UBS in March 2026. They are much higher. Both are real, and the gap between them is the most honest thing on this page: nobody knows which one the next thirty years will resemble.",
     "primarySource": "UBS Global Investment Returns Yearbook 2026, compiled by Dimson, Marsh and Staunton, covering 1900 to 2025",
     "primarySourceUrl": "https://www.ubs.com/content/dam/assets/wm/static/cio/documents/giry2026-summary-public.pdf",
     "inflationOverPeriod": 2.9,

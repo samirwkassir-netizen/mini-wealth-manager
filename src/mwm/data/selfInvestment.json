@@ -32,7 +32,7 @@
         { "name": "MacBook Air 13 inch, M5, 16GB, 512GB", "price": 1299, "note": "Apple raised this by 200 dollars in June 2026.", "source": "https://www.apple.com/shop/buy-mac/macbook-air" },
         { "name": "MacBook Pro 14 inch, M5, 16GB, 1TB", "price": 1999, "note": "Only worth it over the Air if you edit video or run heavy models.", "source": "https://www.apple.com/shop/buy-mac/macbook-pro/14-inch-m5" },
         { "name": "Lenovo IdeaPad Slim 5i, 14 inch, 16GB", "price": 900, "note": "The cheapest current-generation machine from a major maker's own store. Does everything a finance student needs.", "source": "https://www.lenovo.com/us/en/p/laptops/ideapad/ideapad-slim-series/lenovo-ideapad-slim-5i-ultra-gen-11-14-inch-intel/83vxcto1wwus1" },
-        { "name": "Dell UltraSharp 27 inch 4K monitor", "price": 700, "note": "A second screen is the cheapest speed increase in this whole list.", "source": "https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-thunderbolt-hub-monitor-u2725qe/apd/210-bqhr/monitors-monitor-accessories" }
+        { "name": "Dell UltraSharp 27 inch 4K monitor", "price": 850, "note": "A second screen helps you work faster. A cheaper one does the job too.", "source": "https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-thunderbolt-hub-monitor-u2725qe/apd/210-bqhr/monitors-monitor-accessories" }
       ]
     },
     {
@@ -43,9 +43,9 @@
       "answers": [true, true, true],
       "items": [
         { "name": "Claude Pro", "price": 20, "per": "month", "note": "17 a month if you pay 200 for the year up front.", "source": "https://claude.com/pricing" },
-        { "name": "ChatGPT Plus", "price": 20, "per": "month", "note": "There is also a cheaper Go tier at 8 a month.", "source": "https://chatgpt.com/pricing/" },
+        { "name": "ChatGPT Plus", "price": 20, "per": "month", "note": "There is also a cheaper Go tier, shown at 6 a month in December 2026.", "source": "https://chatgpt.com/pricing/" },
         { "name": "Canva Pro", "price": 180, "per": "year", "note": "Worth it only if you actually make things people look at.", "source": "https://www.canva.com/pricing/" },
-        { "name": "Adobe Photography plan, Photoshop and Lightroom", "price": 20, "per": "month", "note": "Students get the full suite at 16 a month for the first year instead of 70.", "source": "https://www.adobe.com/creativecloud/plans.html" }
+        { "name": "Adobe Photography plan, Photoshop and Lightroom", "price": 20, "per": "month", "note": "Adobe has a student price for the full suite. Check it on their page.", "source": "https://www.adobe.com/creativecloud/plans.html" }
       ]
     },
     {
@@ -55,10 +55,10 @@
       "why": "Only worth it when you can name the door it opens. A qualification bought hoping it will make you want something is the most expensive way to procrastinate ever invented.",
       "answers": [false, true, true],
       "items": [
-        { "name": "Bloomberg Market Concepts", "price": 0, "note": "Free on any university Bloomberg terminal, including at AUB. Eight hours, and it is the single best value item on this page.", "source": "https://researchguides.library.brocku.ca/Bloomberg/BMC" },
-        { "name": "CFA Level 1, one sitting", "price": 1140, "priceHigh": 1490, "note": "Lower figure is early registration, higher is standard. No enrolment fee since February 2026. Check the exact figure yourself before you rely on it: CFA Institute's own shop currently shows 1,340 and its fee table does not load as text.", "source": "https://store.cfainstitute.org/cfa-program-level-i-registration/", "flag": true },
-        { "name": "CFI membership, includes the financial modelling certification", "price": 398, "priceHigh": 497, "per": "year", "note": "Lower figure is the current discount, higher is the normal price.", "source": "https://corporatefinanceinstitute.com/pricing/" },
-        { "name": "Google Data Analytics Certificate on Coursera", "price": 49, "per": "month", "note": "Included if you have Coursera Plus. Most people finish in three to six months.", "source": "https://www.coursera.org/professional-certificates/google-data-analytics" }
+        { "name": "Bloomberg Market Concepts", "price": 0, "note": "Free for students on a university Bloomberg terminal. Ask your library if it has one. You get a certificate when you pass.", "source": "https://researchguides.library.brocku.ca/Bloomberg/BMC" },
+        { "name": "CFA Level 1, one sitting", "price": 1140, "priceHigh": 1490, "note": "Lower figure is for registering early. The higher one is our estimate for registering later. CFA Institute's own shop shows 1,340, so check the price for your exam date before you count on it.", "source": "https://store.cfainstitute.org/cfa-program-level-i-registration/", "flag": true },
+        { "name": "CFI membership, includes the financial modelling certification", "price": 298, "priceHigh": 497, "per": "year", "note": "Lower figure is the discount shown in December 2026, higher is the normal price.", "source": "https://corporatefinanceinstitute.com/pricing/" },
+        { "name": "Google Data Analytics Certificate on Coursera", "price": 49, "per": "month", "note": "This is the US and Canada price. It may be lower in your country. Included if you have Coursera Plus. Coursera says under six months at ten hours a week.", "source": "https://www.coursera.org/professional-certificates/google-data-analytics" }
       ]
     },
     {
@@ -68,7 +68,7 @@
       "why": "Judge it by whether you can name one person who would pay you more once you have it. Not by whether it sounds impressive at dinner.",
       "answers": [true, false, true],
       "items": [
-        { "name": "Coursera Plus, everything", "price": 399, "per": "year", "note": "59 a month if you pay monthly, so the year pays for itself in seven months.", "source": "https://www.coursera.org/courseraplus" }
+        { "name": "Coursera Plus, everything", "price": 160, "per": "year", "note": "24 a month if you pay monthly. Half price for new members until 2 February 2027. The price depends on your country, so check it at checkout.", "source": "https://www.coursera.org/courseraplus" }
       ]
     },
     {
@@ -90,8 +90,8 @@
       "why": "The only line here with no ceiling on what it returns and a real chance of returning nothing at all. Size it at what you could lose without changing any of your plans, and treat losing it as tuition.",
       "answers": [true, true, true],
       "items": [
-        { "name": "A .com domain, first year", "price": 11, "per": "year", "note": "About 18 a year to renew, and rising after November 2026.", "source": "https://www.namecheap.com/domains/" },
-        { "name": "Hosting a site", "price": 0, "note": "Free on Vercel or Cloudflare until you have real traffic. Twenty a month after that.", "source": "https://vercel.com/pricing" },
+        { "name": "A .com domain, first year", "price": 11, "per": "year", "note": "Renewing costs more than the first year. Check the renewal price before you buy.", "source": "https://www.namecheap.com/domains/" },
+        { "name": "Hosting a site", "price": 0, "note": "Vercel is free only for personal sites or sites that do not make money. If you sell something, its paid plan is 20 a month. Check the rules of any free host first.", "source": "https://vercel.com/pricing" },
         { "name": "LinkedIn Premium", "price": 40, "per": "month", "note": "Only worth it in the months you are actively applying or reaching out. Cancel in between.", "source": "https://premium.linkedin.com/careers/career" }
       ]
     },

@@ -169,19 +169,6 @@ export function Amount({
   )
 }
 
-export const usd = (n: number) => {
-  const v = Math.round(Math.abs(n))
-  return `${n < 0 ? '−' : ''}$${v.toLocaleString('en-US')}`
-}
-
-export const usdShort = (n: number) => {
-  const v = Math.abs(n)
-  const s = v >= 1e6 ? `${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)}M` : v >= 1e4 ? `${Math.round(v / 1000)}k` : Math.round(v).toLocaleString('en-US')
-  return `${n < 0 ? '−' : ''}$${s}`
-}
-
-export const months = (m: number) => (m >= 10 ? Math.round(m).toString() : m.toFixed(1).replace(/\.0$/, ''))
-
 /* ---------- if the numbers ever break the screen, say so instead of going blank ---------- */
 
 export class Guard extends Component<{ children: ReactNode; onReset: () => void }, { failed: boolean }> {

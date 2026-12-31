@@ -1,27 +1,10 @@
 import type { ReactNode } from 'react'
 import type { Analysis, AppState } from '../engine'
-import { Why, months as fmtMonths, usd } from './bits'
-import { freedomOf, type Freedom } from './state'
-import { toUsd } from '../engine'
+import { Why } from './bits'
+import { months as fmtMonths, usd } from './format'
+import { HINT, LABEL, splitByFreedom, type Freedom } from './state'
 import { Jar } from '../../art/Jar'
 import { Coins, Sprout, Umbrella } from '../../art/Icons'
-
-export const LABEL: Record<Freedom, string> = { free: 'Free', local: 'Local', slow: 'Slow', stuck: 'Stuck' }
-export const HINT: Record<Freedom, string> = {
-  free: 'use it anywhere',
-  local: 'only works here',
-  slow: 'a bit each month',
-  stuck: 'can’t get it out',
-}
-
-export function splitByFreedom(state: AppState) {
-  const out: Record<Freedom, number> = { free: 0, local: 0, slow: 0, stuck: 0 }
-  for (const a of state.accounts) {
-    if (!(a.amount > 0)) continue
-    out[freedomOf(a)] += toUsd(a.amount, a.currency)
-  }
-  return out
-}
 
 export function Headline({ a, state }: { a: Analysis; state: AppState }) {
   const s = a.standing

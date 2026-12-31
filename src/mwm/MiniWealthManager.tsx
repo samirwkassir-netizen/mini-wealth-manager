@@ -4,7 +4,10 @@ import { analyse, defaultUplift, fxMeta, toUsd, ASSUMPTION_META, type AppState, 
 import { Guard, Why } from './app/bits'
 import { Inputs } from './app/Inputs'
 import { Headline, Stage } from './app/Headline'
-import { BadYears, Invest, SafetyNet, YouFirst } from './app/views'
+import { BadYears } from './app/views/BadYears'
+import { Invest } from './app/views/Invest'
+import { SafetyNet } from './app/views/SafetyNet'
+import { YouFirst } from './app/views/YouFirst'
 import { Moves } from './app/Moves'
 import { BLANK, PRESETS, decodeState, encodeState } from './app/state'
 import { drawShareCard } from './app/shareCard'
@@ -22,25 +25,20 @@ const TABS: { id: Tab; label: string; Icon: typeof Umbrella }[] = [
 ]
 
 export default function MiniWealthManager() {
-  const [state, setState] = useState<AppState>(PRESETS[0].state)
-  const [level, setLevel] = useState<RiskLevel | null>(null)
-  const [preset, setPreset] = useState<string | null>(PRESETS[0].id)
+  // A shared link carries its numbers in the hash. Read once, on arrival.
+  const [shared] = useState(() => decodeState(window.location.hash))
+  const [state, setState] = useState<AppState>(shared?.state ?? PRESETS[0].state)
+  const [level, setLevel] = useState<RiskLevel | null>(shared?.ui.level ?? null)
+  const [preset, setPreset] = useState<string | null>(shared ? null : PRESETS[0].id)
   const [tab, setTab] = useState<Tab>('safety')
   const [pane, setPane] = useState<Pane>('plan')
   const [uplift, setUplift] = useState<number | null>(null)
   const [toast, setToast] = useState<string | null>(null)
 
-  // A shared link carries its numbers in the hash. Read once, on arrival.
+  // The numbers are loaded; take them out of the address bar so they are not shared by accident.
   useEffect(() => {
-    const fromHash = decodeState(window.location.hash)
-    if (fromHash) {
-      setState(fromHash.state)
-      setLevel(fromHash.ui.level)
-      setPreset(null)
-      // The numbers are loaded; take them out of the address bar so they are not shared by accident.
-      window.history.replaceState(null, '', window.location.pathname)
-    }
-  }, [])
+    if (shared) window.history.replaceState(null, '', window.location.pathname)
+  }, [shared])
 
   // #demo flips between the two examples on a loop, for screen recordings.
   useEffect(() => {
@@ -112,7 +110,7 @@ export default function MiniWealthManager() {
     <div className="w-app">
       <div className="w-bar">
         <div className="w-bar-title">
-          <a href="/" className="w-home" aria-label="Back to samirkassir.me">
+          <a href="https://samirkassir.me" className="w-home" aria-label="Back to samirkassir.me">
             SK
           </a>
           <div>

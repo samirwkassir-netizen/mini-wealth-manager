@@ -1,5 +1,5 @@
 import type { Analysis, AppState } from '../engine'
-import { splitByFreedom } from './Headline'
+import { LABEL, splitByFreedom } from './state'
 
 const PAPER = '#fafaf7'
 const INK = '#0f0f0f'
@@ -7,7 +7,6 @@ const SMOKE = '#5a5a5a'
 const LINE = '#e5e3dd'
 const OX = '#7a1f2a'
 const FILL = { free: OX, local: '#A9545E', slow: '#D29AA1', stuck: '#A39E96' } as const
-const NAME = { free: 'Free', local: 'Local', slow: 'Slow', stuck: 'Stuck' } as const
 const BODY = 'M36 34 C36 42 18 44 18 60 V136 Q18 150 32 150 H88 Q102 150 102 136 V60 C102 44 84 42 84 34 Z'
 
 /**
@@ -61,7 +60,7 @@ export async function drawShareCard(a: Analysis, state: AppState): Promise<Blob 
     g.font = `500 56px ${serif}`
     g.fillText(`${share}%`, x + jw / 2, top + 330)
     g.font = `600 26px ${sans}`
-    g.fillText(NAME[k], x + jw / 2, top + 370)
+    g.fillText(LABEL[k], x + jw / 2, top + 370)
     g.textAlign = 'left'
   })
   g.fillStyle = '#d8cfc2'

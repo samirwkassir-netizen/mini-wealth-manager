@@ -1,7 +1,7 @@
 {
   "meta": {
     "checkedOn": "2026-10-22",
-    "note": "Every expense ratio, ISIN and domicile below was read off the fund issuer's own product page on the date above. Expense ratios change. Funds close. Check before you buy anything. Nothing here is a recommendation to buy any particular fund.",
+    "note": "Expense ratios, ISINs and domiciles below were read off the fund issuer's own product page on the date above, except XDWD and XGLF, which come from justETF. Expense ratios change. Funds close. Check before you buy anything. Nothing here is a recommendation to buy any particular fund.",
     "wrapperNote": "UCITS funds are domiciled in Ireland and regulated in Europe. ETC means exchange traded commodity: a debt security backed by metal, not a fund, and it does not carry UCITS protections. Grantor trust and statutory trust are US structures that are also not funds."
   },
   "instruments": [
@@ -445,7 +445,7 @@
       "tradeCurrency": "USD",
       "coverage": "Listed property companies in developed markets",
       "usSitus": false,
-      "concentration": "The accumulating share class is small, around 260 million dollars. The distributing line, IWDP, is far larger at about 1.2 billion.",
+      "concentration": "The accumulating share class is small, around 220 million dollars. The distributing line, IWDP, is larger at about 890 million.",
       "default": true,
       "source": "https://www.ishares.com/uk/individual/en/products/297188/ishares-developed-markets-property-yield-ucits-etf"
     },

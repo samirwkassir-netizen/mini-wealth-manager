@@ -30,28 +30,28 @@ export function firstMoves(
     state.profile.brokerAccess === 'have'
   const noBrokerRoute = state.profile.brokerAccess === 'no'
 
-  if (standing.restrictedUsd > 0) {
-    push({
-      id: 'restricted',
-      tag: 'before markets',
-      title: 'Leave Stuck money out of your plan',
-      body: `You have ${fmtUsd(standing.totalUsd)}, and you can really use ${fmtUsd(standing.accessibleTodayUsd)} of it. Plan with ${fmtUsd(standing.accessibleTodayUsd)}. Keep trying to get the rest out, but do not count it as savings, because money you cannot take out will not pay a bill.`,
-    })
-  }
-
   if (flow.surplusUsd < 0 && flow.incomeUsd > 0) {
     push({
       id: 'deficit',
       tag: 'before markets',
-      title: `You spend ${fmtUsd(Math.abs(flow.surplusUsd))} a month more than you earn`,
-      body: 'Nothing else on this page works while more money goes out than comes in. Each month like this eats into your rainy-day money, and the rest of the plan stands on that money.',
+      title: `Close the gap of ${fmtUsd(Math.abs(flow.surplusUsd))} a month`,
+      body: 'You spend more than you get, so your savings shrink every month. Spend less, earn more, or do a bit of both. Do this before anything else on this page.',
     })
   } else if (flow.incomeUsd <= 0 && flow.spendUsd > 0) {
     push({
       id: 'deficit',
       tag: 'before markets',
-      title: `You are living on savings: ${fmtUsd(flow.spendUsd)} a month`,
-      body: 'Every month is paid for from what you already have. That is fine for a while, as long as you know how many months it lasts and what will start your income.',
+      title: 'Find a way to get money coming in',
+      body: `You live on your savings now, and you use up ${fmtUsd(flow.spendUsd)} a month. That is fine for a while. Know the month it runs out, and plan to earn before then.`,
+    })
+  }
+
+  if (standing.restrictedUsd > 0) {
+    push({
+      id: 'restricted',
+      tag: 'before markets',
+      title: 'Do not count your Stuck money',
+      body: `You have ${fmtUsd(standing.totalUsd)}, but you can only use ${fmtUsd(standing.accessibleTodayUsd)} of it today. Plan with ${fmtUsd(standing.accessibleTodayUsd)}. Keep trying to get the rest out.`,
     })
   }
 
@@ -59,8 +59,11 @@ export function firstMoves(
     push({
       id: 'income',
       tag: 'before markets',
-      title: 'Put money into your earning power first',
-      body: `At the return this tool expects, ${fmtUsd(human.investableUsd)} invested earns about ${fmtUsd(human.marketIncomeMonthUsd)} a month. Earning ${fmtUsd(human.upliftMonthlyUsd)} more each month is worth the same as having ${fmtUsd(human.upliftEquivalentCapitalUsd)} invested. If that second amount is many times what you have, money spent on your skills and earning power beats money put in a fund, by a long way.`,
+      title: 'Try to earn more before you invest',
+      body:
+        human.marketIncomeMonthUsd < human.upliftMonthlyUsd
+          ? `If you invest ${fmtUsd(human.investableUsd)}, you might get about ${fmtUsd(human.marketIncomeMonthUsd)} a month. If you earn ${fmtUsd(human.upliftMonthlyUsd)} more a month, you get far more. So spend your time and money on a skill, a course or a better job first.`
+          : 'Your savings are already large, but your income is not steady. Make it steady first, so you never have to sell your investments to pay a bill.',
     })
   }
 
@@ -68,8 +71,8 @@ export function firstMoves(
     push({
       id: 'buffer',
       tag: 'first',
-      title: `Build up ${tiering.bufferTargetMonths} months of rainy-day money`,
-      body: `You need ${fmtUsd(tiering.shortfallUsd)} more to get there. Keep it in cash, or in a fund that holds short US government loans (very safe, pays a little interest). It is meant to be boring: it stops you selling your investments at the worst moment, which is the mistake that really costs people their gains.`,
+      title: `Save enough to pay for ${tiering.bufferTargetMonths} months`,
+      body: `You need ${fmtUsd(tiering.shortfallUsd)} more. Keep it somewhere you can take it out any day. This is your rainy-day money. It pays the bills if you lose your job or something breaks.`,
     })
   }
 
@@ -79,12 +82,13 @@ export function firstMoves(
     .map((a) => toUsd(a.amount, a.currency))
   const reachTotal = reachable.reduce((s, x) => s + x, 0)
   const reachLargestPct = reachTotal > 0 && reachable.length ? (Math.max(...reachable) / reachTotal) * 100 : 0
-  if (reachLargestPct > 70 && reachTotal > 0) {
+  // Below about two thousand dollars, a second account is more admin than protection.
+  if (reachLargestPct > 70 && reachTotal >= 2000) {
     push({
       id: 'split',
       tag: 'first',
-      title: 'Open a second account somewhere else',
-      body: `${reachLargestPct.toFixed(0)} percent of the money you can really use is in one place. A second account in your own name, at a bank or app with no link to the first, means one problem cannot hit all of it.`,
+      title: 'Open a second account in another bank or app',
+      body: `Most of the money you can use (${reachLargestPct.toFixed(0)} percent) is in one place. If that place has a problem, you could lose access to it. Put some in another bank or app, in your own name.`,
     })
   }
 
@@ -92,8 +96,8 @@ export function firstMoves(
     push({
       id: 'route',
       tag: 'first',
-      title: 'Set up a way to send money abroad',
-      body: 'Much of what you have cannot leave the country. Open one way to send money out now, while nothing is wrong, and test it with a small amount. That is worth more than any choice about how to split your money.',
+      title: 'Find a way to send money abroad',
+      body: 'Much of your money can’t leave the country. Find one way to send money out now, while nothing is wrong. Test it with a small amount.',
     })
   }
 
@@ -103,8 +107,8 @@ export function firstMoves(
     push({
       id: 'park',
       tag: 'then',
-      title: 'Keep long-term money safe until income is steady',
-      body: `Keep ${tiering.bufferTargetMonths} months of spending where you can get it fast. The rest can wait in a fund that holds short US government loans (very safe, pays a little interest) until your income is steady. Or, if you are sure you will not need it for five years, put it into the mix on the Invest tab.`,
+      title: 'Do not invest until your income is steady',
+      body: `Keep enough for ${tiering.bufferTargetMonths} months where you can take it out any day. Keep the rest somewhere safe too, until you earn about the same every month.`,
     })
   }
 
@@ -112,8 +116,8 @@ export function firstMoves(
     push({
       id: 'noBroker',
       tag: 'then',
-      title: 'Find a way to invest before picking funds',
-      body: `You said an investing app or broker abroad (a company that buys funds for you) is not realistic, so the mix on the Invest tab is a goal, not a shopping list. What usually still works without one: gold coins or bars bought locally, cash in a strong currency kept outside a shaky bank, and paying off any debt, which saves you its interest with no risk. Ask the broker question again once a year, because what blocks you now often changes.`,
+      title: 'See what you can do without an account abroad',
+      body: `You said you can’t open an investing account abroad. You can still pay off any debt, which saves you the interest. Some people also buy gold coins or bars, or keep cash in a strong currency outside a weak bank. Check again once a year, because the rules often change.`,
     })
   }
 
@@ -122,7 +126,7 @@ export function firstMoves(
       id: 'broker',
       tag: 'then',
       title: 'Open an investing account',
-      body: 'It takes a few days with an investing app or broker (a company that buys funds for you), and it is the step people put off for years. The account, and the account you pay in from, must both be in your own name. If you are not a US citizen or resident, the funds shown here are Irish ones, and the Why? on the Invest tab explains the reason.',
+      body: 'You open it with an investing app or a broker, a company that buys investments for you. It takes a few days. The account must be in your own name, and so must the bank account you pay from. The “Grow it” tab explains more.',
     })
   }
 
@@ -130,8 +134,8 @@ export function firstMoves(
     push({
       id: 'buy',
       tag: 'then',
-      title: `Invest ${fmtUsd(tiering.growthUsd)} in two or three purchases`,
-      body: 'Not twelve. Each purchase costs a fee and a small extra on the price, and on an amount this size that is a real share of it. Buy the biggest parts of the mix first, and leave the small ones until you next add money.',
+      title: `Invest your ${fmtUsd(tiering.growthUsd)} in two or three steps`,
+      body: 'You pay a fee each time you buy, so do not buy in many small steps. Start with the biggest parts of the split in your plan. Add the small parts later.',
     })
   }
 
@@ -139,16 +143,17 @@ export function firstMoves(
     push({
       id: 'automate',
       tag: 'ongoing',
-      title: `Save ${fmtUsd(flow.freeMonthlyUsd)} a month automatically`,
-      body: 'Set up an automatic transfer on payday, before you see the money. Research on automatic saving keeps finding the same thing: you decide to save once, or you end up deciding badly every month.',
+      title: `Save ${fmtUsd(flow.freeMonthlyUsd)} every month, automatically`,
+      body: 'Ask your bank or app to move it on the day you get paid. Then you do not have to remember, and you do not miss it.',
     })
   }
 
-  push({
+  // Only for someone who has a mix to check.
+  if (hasBrokerage || (tiering.growthUsd > 0 && investing)) push({
     id: 'review',
     tag: 'ongoing',
     title: 'Check it twice a year, then leave it alone',
-    body: 'If one part of your mix drifts more than about five percentage points from its target, buy or sell a little to bring it back. Checking prices every week changes nothing except how you feel, and your feelings are the thing most likely to cost you money.',
+    body: 'Prices go up and down every day, and you do not need to watch. Twice a year, check your split. If one part has moved by more than about five points, buy or sell a little to bring it back.',
   })
 
   return out

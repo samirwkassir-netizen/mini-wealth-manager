@@ -24,7 +24,7 @@
       {
         "claim": "To keep money in a Wise account, you must live in a country on Wise's own list. Lebanon is not on it.",
         "source": "https://wise.com/help/articles/2813542/where-do-i-need-to-live-to-hold-money-with-wise",
-        "caveat": "Wise can send US dollars to Lebanon over Swift, and Lebanon is not on its unsupported list for registering and sending. But a Wise balance, which is what the broker's Wise integration transfers from, needs residence elsewhere. Revolut does not cover Lebanon at all."
+        "caveat": "Wise can send US dollars to Lebanon over Swift, and Lebanon is not on its unsupported list for registering and sending. But a Wise balance, which is what the broker's Wise integration transfers from, needs residence elsewhere. Check Revolut's own list of countries before you count on it."
       },
       {
         "claim": "So if you live in Lebanon, the direct route is an international transfer straight from your bank to the broker. Going through an app account first adds a step and a fee, and takes none away.",

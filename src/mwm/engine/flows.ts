@@ -59,7 +59,8 @@ export function computeFlows(flows: Flows, standing: Standing): FlowResult {
       title: 'You are spending more than you earn',
       body: `Every month you are ${fmtUsd(Math.abs(surplusUsd))} short. No way of investing fixes that. It is about what comes in and what goes out, and it has to be fixed before the rest of the plan is worth reading.`,
     })
-  } else if (incomeUsd > 0 && intendedInvestUsd > surplusUsd) {
+  } else if (incomeUsd > 0 && intendedInvestUsd - surplusUsd > 0.01) {
+    // More than a cent over: 500.0000000000001 against 500 is rounding, not overspending.
     flags.push({
       id: 'overcommit',
       severity: 'warn',
